@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guild Quests</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+    <h1>Guild Quests</h1>
+
+    <div class="nav">
+        <a href="/">Home</a>
+        <a href="/members">View Members</a>
+    </div>
+
+    <div class="container">
+
+        <h2>Add New Quest</h2>
+
+        <form action="/quests/add" method="POST">
+
+            <input
+                type="text"
+                name="title"
+                placeholder="Quest Title"
+                required
+            >
+
+            <input
+                type="text"
+                name="monster"
+                placeholder="Monster"
+                required
+            >
+
+            <select name="difficulty" required>
+
+                <option value="">Select Difficulty</option>
+
+                <option value="Easy">Easy</option>
+                <option value="Normal">Normal</option>
+                <option value="Hard">Hard</option>
+                <option value="Elite">Elite</option>
+                <option value="Legendary">Legendary</option>
+
+            </select>
+
+            <input
+                type="number"
+                name="reward"
+                placeholder="Reward Gold"
+                required
+            >
+
+            <select name="assigned_member">
+
+                <option value="">Assign Guild Member</option>
+
+                <% members.forEach(member => { %>
+
+                    <option value="<%= member.name %>">
+                        <%= member.name %>
+                    </option>
+
+                <% }) %>
+
+            </select>
+
+            <button type="submit">
+                Add Quest
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="container">
+
+        <h2>Available Quests</h2>
+
+        <% if (quests.length === 0) { %>
+
+            <p>No quests available.</p>
+
+        <% } %>
+
+        <% quests.forEach(quest => { %>
+
+            <div class="card">
+
+                <h3><%= quest.title %></h3>
+
+                <p>
+                    Monster:
+                    <%= quest.monster %>
+                </p>
+
+                <p>
+                    Difficulty:
+                    <%= quest.difficulty %>
+                </p>
+
+                <p>
+                    Reward:
+                    <%= quest.reward %> Gold
+                </p>
+
+                <p>
+                    Status:
+                    <%= quest.status %>
+                </p>
+
+                <p>
+                    Assigned To:
+                    <%= quest.assigned_member || "Unassigned" %>
+                </p>
+
+                <% if (quest.status === "Active") { %>
+
+                    <a href="/quests/complete/<%= quest.id %>">
+                        Complete Quest
+                    </a>
+
+                <% } else { %>
+
+                    <a href="/quests/active/<%= quest.id %>">
+                        Reopen Quest
+                    </a>
+
+                <% } %>
+
+                <br><br>
+
+                <a href="/quests/delete/<%= quest.id %>">
+                    Delete Quest
+                </a>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</body>
+</html>

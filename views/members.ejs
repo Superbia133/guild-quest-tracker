@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guild Members</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+    <h1>Guild Members</h1>
+
+    <a href="/">Home</a>
+    <a href="/quests">View Quests</a>
+
+    <div class="container">
+
+        <h2>Add New Member</h2>
+
+        <form action="/members/add" method="POST">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Member Name"
+                required
+            >
+
+            <input
+                type="text"
+                name="memberClass"
+                placeholder="Class"
+                required
+            >
+
+            <select name="rank" required>
+                <option value="">Select Rank</option>
+                <option value="Bronze">Bronze</option>
+                <option value="Silver">Silver</option>
+                <option value="Gold">Gold</option>
+                <option value="Mythic">Mythic</option>
+            </select>
+
+            <input
+                type="number"
+                name="level"
+                placeholder="Level"
+                required
+            >
+
+            <button type="submit">
+                Add Member
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="container">
+
+        <h2>Current Guild Members</h2>
+
+        <% if (members.length === 0) { %>
+
+            <p>No guild members yet.</p>
+
+        <% } %>
+
+        <% members.forEach(member => { %>
+
+            <div class="card">
+
+                <h3><%= member.name %></h3>
+
+                <p>
+                    Class:
+                    <%= member.member_class %>
+                </p>
+
+                <p>
+                    Rank:
+                    <%= member.rank %>
+                </p>
+
+                <p>
+                    Level:
+                    <%= member.level %>
+                </p>
+
+                <a href="/members/delete/<%= member.id %>">
+                    Delete
+                </a>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</body>
+</html>
